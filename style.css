@@ -332,7 +332,7 @@ blockquote {
 }
 @page {
 	size: 8.5in 11in;
-	margin: 0.5in;
+	margin: 0.5in 0.75in;
 	counter-increment: page;
 	/*
 	@bottom-right {
