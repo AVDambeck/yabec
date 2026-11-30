@@ -2,7 +2,6 @@
 ./resources/summary.pdf
 ./covers/leaf.pdf
 ./covers/leaf.pdf
-./resources/updates.html
 ./index.html
 ./resources/principia/index.html
 ./covers/blankpage.pdf
@@ -61,6 +60,7 @@
 ./resources/5e.html
 ./resources/history.html
 ./appendixa.html
+./resources/updates.html
 ./covers/leaf.pdf
 ./covers/leaf.pdf
 ./resources/summary.pdf
