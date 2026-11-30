@@ -57,6 +57,7 @@
 ./covers/blankpage.pdf
 ./covers/leaf.pdf
 ./covers/leaf.pdf
+./resources/position-diagram.pdf
 ./resources/5e.html
 ./resources/history.html
 ./appendixa.html
