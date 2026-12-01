@@ -20,9 +20,11 @@ function spellDesc(spell, flags = []) {
                 levelText += className[code] + " " + level + ", ";
             }
             levelText = levelText.slice(0, -2);
+	}
+	if (flags.includes("hideRev")) {
+	    delete spell.revName; 
         }
     }
-
 
     if (spell.level !== "Test") {
         let text = htmlTag("h3", spell.name, attribute) + htmlTag("p", spell.desc)
@@ -115,10 +117,14 @@ function classSpellListShort(codeBit) {
 
 
 
-function singleSpell(spellName) {
+function singleSpell(spellName, hideRev="false") {
 	spell = spells.find(obj => obj.name === spellName);
 	element = document.getElementById(spellName);
-	text = spellDesc(spell, ["hideNum"]);
+	if (hideRev == "true") {
+		text = spellDesc(spell, ["hideNum", "hideRev"]);
+	} else {
+		text = spellDesc(spell, ["hideNum"]);
+	}
 	element.innerHTML = text;
 }
 
