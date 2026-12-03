@@ -59,7 +59,6 @@ b, strong, a {
 h1 {
 	color: var(--color-fg);
 	counter-reset: headingtwo;
-	/* break-before: page; */
 	text-align:center;
 	font-size: calc(var(--header-size) * 1.5);
 	padding-top: 5pt;
@@ -372,6 +371,9 @@ blockquote {
 	}
 	.columns {
 		column-count: 1;
+	}
+	.columnfix {
+		break-before: column;
 	}
 
 }
