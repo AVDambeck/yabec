@@ -781,7 +781,7 @@ let spells = [
 		<li>Neutral alignment</li>\
 		<li>HD < the caster’s level</li>\
 		<li>Find the food attractive</li>\
-		</ul><p><strong>If the animal fails a <em>magic save</em>:</strong> the animal becomes instantly tamed, and bound to the caster as though by a Lesser Charm. However, the animal will make frequent moral checks.</p>\
+		</ul><p><strong>If the animal fails a <em>magic save</em>:</strong> the animal becomes instantly tamed, and bound to the caster as though by a Lesser Charm. However, the animal will make frequent morale checks.</p>\
 		<p><strong>Hireling:</strong> After one day, the caster must take the animal as a hireling, or end the spell.</p>\
 		<p><strong>Higher Levels:</strong> If the caster is of 4th level or higher, the spell can instead target all <em>close</em> animals of a species, with 1 HD or fewer.",
 		"level": ["DR1"]},
