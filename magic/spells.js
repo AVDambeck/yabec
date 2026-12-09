@@ -20,9 +20,11 @@ function spellDesc(spell, flags = []) {
                 levelText += className[code] + " " + level + ", ";
             }
             levelText = levelText.slice(0, -2);
+	}
+	if (flags.includes("hideRev")) {
+	    delete spell.revName; 
         }
     }
-
 
     if (spell.level !== "Test") {
         let text = htmlTag("h3", spell.name, attribute) + htmlTag("p", spell.desc)
@@ -115,10 +117,14 @@ function classSpellListShort(codeBit) {
 
 
 
-function singleSpell(spellName) {
+function singleSpell(spellName, hideRev="false") {
 	spell = spells.find(obj => obj.name === spellName);
 	element = document.getElementById(spellName);
-	text = spellDesc(spell, ["hideNum"]);
+	if (hideRev == "true") {
+		text = spellDesc(spell, ["hideNum", "hideRev"]);
+	} else {
+		text = spellDesc(spell, ["hideNum"]);
+	}
 	element.innerHTML = text;
 }
 
@@ -775,7 +781,7 @@ let spells = [
 		<li>Neutral alignment</li>\
 		<li>HD < the caster’s level</li>\
 		<li>Find the food attractive</li>\
-		</ul><p><strong>If the animal fails a <em>magic save</em>:</strong> the animal becomes instantly tamed, and bound to the caster as though by a Lesser Charm. However, the animal will make frequent moral checks.</p>\
+		</ul><p><strong>If the animal fails a <em>magic save</em>:</strong> the animal becomes instantly tamed, and bound to the caster as though by a Lesser Charm. However, the animal will make frequent morale checks.</p>\
 		<p><strong>Hireling:</strong> After one day, the caster must take the animal as a hireling, or end the spell.</p>\
 		<p><strong>Higher Levels:</strong> If the caster is of 4th level or higher, the spell can instead target all <em>close</em> animals of a species, with 1 HD or fewer.",
 		"level": ["DR1"]},

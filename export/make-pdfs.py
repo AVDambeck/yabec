@@ -62,7 +62,12 @@ def process(line):
         print("Unifying " + section_title + ".pdf")
         merger = PdfWriter()
         for pdf in pdfs:
-            merger.append(pdf)
+            try: 
+                merger.append(pdf)
+            except:
+                print("Error merging pdfs. Possibly a bad source pdf. Try viewing the files in /var/tmp/ and see which one is broken.")
+                print(pdf)
+                exit()
         merger.write(out_path)
         shutil.rmtree(subsection_dir)
         os.mkdir(subsection_dir)
