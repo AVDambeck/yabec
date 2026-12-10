@@ -1,5 +1,4 @@
 ./index.html
-./resources/updates.html
 ./adventure/intro.html
 ./adventure/delve.html
 ./adventure/combat.html
@@ -44,4 +43,5 @@
 ./resources/principia/index.html
 ./resources/history.html
 ./resources/5e.html
+./resources/updates.html
 ./appendixa.html
