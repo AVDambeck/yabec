@@ -7,119 +7,131 @@ className["DR"] = "Druid";
 className["WA"] = "Warlock";
 
 function spellDesc(spell, flags = []) {
-    attribute = ""
-    if (flags !== []) {
-        if (flags.includes("hideNum")) {
-            attribute = "class=no-before"
-        }
-        if (flags.includes("printLevel")) {
-            levelText = ""
-            for (let i = 0; i < spell.level.length; i++) {
-                code = spell.level[i].substring(0, 2);
-                level = spell.level[i].substring(2);
-                levelText += className[code] + " " + level + ", ";
-            }
-            levelText = levelText.slice(0, -2);
-        }
-    }
+	attribute = ""
+	if (flags !== []) {
+		if (flags.includes("hideNum")) {
+			attribute = "class=no-before"
+		}
+		if (flags.includes("printLevel")) {
+			levelText = ""
+			for (let i = 0; i < spell.level.length; i++) {
+				code = spell.level[i].substring(0, 2);
+				level = spell.level[i].substring(2);
+				levelText += className[code] + " " + level + ", ";
+			}
+			levelText = levelText.slice(0, -2);
+		}
+		if (flags.includes("revOnly")) {
+			spell.name = spell.revName
+			spell.desc = spell.revDesc
+		}
+		if (flags.includes("unrevOnly") || flags.includes("revOnly")) {
+			delete spell.revName 
+			delete spell.revDesc 
+		}
+	}
 
 
-    if (spell.level !== "Test") {
-        let text = htmlTag("h3", spell.name, attribute) + htmlTag("p", spell.desc)
-        if (typeof spell.revName !== 'undefined') {
-            text += htmlTag("h4", "Reversed: " + spell.revName) + htmlTag("p", spell.revDesc);
-        }
-        if (typeof levelText !== 'undefined') {
-            text += htmlTag("p", levelText);
-        }
-        text = htmlTag("div", text, "class=spell")
-        return text;
-    }
+	if (spell.level !== "Test") {
+		let text = htmlTag("h3", spell.name, attribute) + htmlTag("p", spell.desc)
+		if (typeof spell.revName !== 'undefined') {
+			text += htmlTag("h4", "Reversed: " + spell.revName) + htmlTag("p", spell.revDesc);
+		}
+		if (typeof levelText !== 'undefined') {
+			text += htmlTag("p", levelText);
+		}
+		text = htmlTag("div", text, "class=spell")
+		return text;
+	}
 }
 
 function getLevelList(code) {
-    // Creates a list of the spells for a certain class and level, for example, WIzard2, by filtering from the full list of spells.
-    let list = spells.filter(spell => Array.isArray(spell.level) && spell.level.includes(code));
-    return sortSpellAlpha(list);
+	// Creates a list of the spells for a certain class and level, for example, WIzard2, by filtering from the full list of spells.
+	let list = spells.filter(spell => Array.isArray(spell.level) && spell.level.includes(code));
+	return sortSpellAlpha(list);
 }
 
 function formatList(list, flags = []) {
-    let len = list.length;
+	let len = list.length;
 
-    let text = ""
-    for (let i = 0; i < len; i++) {
-        text += spellDesc(list[i], flags);
-    }
-    text = htmlTag("div", text, "class=columns");
-    return text
+	let text = ""
+	for (let i = 0; i < len; i++) {
+		text += spellDesc(list[i], flags);
+	}
+	text = htmlTag("div", text, "class=columns");
+	return text
 }
 
 // Display
 function spellListAll() {
-    //under construction
-    let list = sortSpellAlpha(spells);
-    let text = formatList(list, ["printLevel"])
-    document.getElementById("spellListAll").innerHTML = text;
+	let list = sortSpellAlpha(spells);
+	let text = formatList(list, ["printLevel"])
+	document.getElementById("spellListAll").innerHTML = text;
 }
 
 function classSpellList(codeBit) {
-    elementList = document.getElementById("classSpellList")
+	elementList = document.getElementById("classSpellList")
 
-    for (let level = 1; level < 7; level++) {
-        let code = codeBit + level
+	for (let level = 1; level < 7; level++) {
+		let code = codeBit + level
 
-        let list = getLevelList(code);
-        if (list.length !== 0) {
-            const myDiv = document.createElement('div');
-            myDiv.id = code;
-            myDiv.className = "avoid-break";
-            elementList.appendChild(myDiv);
+		let list = getLevelList(code);
+		if (list.length !== 0) {
+			const myDiv = document.createElement('div');
+			myDiv.id = code;
+			myDiv.className = "avoid-break";
+			elementList.appendChild(myDiv);
 
-            let text = htmlTag("h2", levels[level] + " Level")
-            text += formatList(list)
+			let text = htmlTag("h2", levels[level] + " Level")
+			text += formatList(list)
 
-            myDiv.innerHTML = text;
-        }
-    }
+			myDiv.innerHTML = text;
+		}
+	}
 }
 
 function classSpellListShort(codeBit) {
-    elementList = document.getElementById("classSpellList")
+	elementList = document.getElementById("classSpellList")
 
-    for (let level = 1; level < 7; level++) {
-        let code = codeBit + level
+	for (let level = 1; level < 7; level++) {
+		let code = codeBit + level
 
-	    let list = getLevelList(code);
-	    if (list.length !== 0) {
-		    const myDiv = document.createElement('div');
-		    myDiv.id = code;
-		    myDiv.className = "avoid-break";
-		    elementList.appendChild(myDiv);
+		let list = getLevelList(code);
+		if (list.length !== 0) {
+			const myDiv = document.createElement('div');
+			myDiv.id = code;
+			myDiv.className = "avoid-break";
+			elementList.appendChild(myDiv);
 
-		    let text = htmlTag("h3", levels[level] + " Level")
+			let text = htmlTag("h3", levels[level] + " Level")
 
-		    let len = list.length;
-		    let subtext = ""
-		    for (let i = 0; i < len; i++) {
-			    spell = list[i]
-			    if (typeof spell.revName == 'undefined') {
-				    subtext += htmlTag("li", spell.name) 
-			    } else {
-				    subtext += htmlTag("li", spell.name + " / " + spell.revName) 
-			    }
-		    }
-		    myDiv.innerHTML = text + htmlTag("ol", subtext, "class=columns");
-	    }
-    }
+			let len = list.length;
+			let subtext = ""
+			for (let i = 0; i < len; i++) {
+				spell = list[i]
+				if (typeof spell.revName == 'undefined') {
+					subtext += htmlTag("li", spell.name) 
+				} else {
+					subtext += htmlTag("li", spell.name + " / " + spell.revName) 
+				}
+			}
+			myDiv.innerHTML = text + htmlTag("ol", subtext, "class=columns");
+		}
+	}
 }
-
 
 
 function singleSpell(spellName) {
 	spell = spells.find(obj => obj.name === spellName);
 	element = document.getElementById(spellName);
-	text = spellDesc(spell, ["hideNum"]);
-	element.innerHTML = text;
+	try {
+		text = spellDesc(spell, ["hideNum"]);
+	} catch(err) {
+		spell = spells.find(obj => obj.revName === spellName);
+		text = spellDesc(spell, ["hideNum", "revOnly"]);
+	} finally {
+		element.innerHTML = text;
+	}
 }
 
 
@@ -370,7 +382,7 @@ let spells = [
 	{"name":"Floating Disc",
 		"desc":"The caster conjures a slightly concave, circular disc of magical force. It appears next to the caster. The disc folows them about and carries loads. The disc is 3' in diameter and 1\" deep at its center. It can hold a maximum of 50 slots, 5,000 coins, or 500 pounds.</p>\
 		<p>The disc floats at wasit height and remains level, floating along horizontally, and moving vertically maintaining its distance from the ground, following gentle slopes. The disc winks out after 6 turns; Anything in it is dropped.",
-	"level": ["WI1"]},
+		"level": ["WI1"]},
 
 	{"name":"Hold Portal",
 		"desc":"A door, window, or other kind of portal is magically held shut. Lasts for two shifts.</p><p><strong>Opening by magic:</strong> A knock spell opens the portal.</p><p><strong>Opening by force:</strong> Creatures with at least 3 HD more than the caster’s level can open the held portal with one round of effort.",
@@ -848,11 +860,11 @@ let spells = [
 	{"name":"Portant",
 		"desc":'Ask the dungeon master about a specific course of action. The dungeon master describes the likely results of the action as either "wheel" or "woe".',
 		"level": ["CL1", "DR1", "WA1"]},
-	
+
 	{"name":"Hear Whisper",
 		"desc":"You can hear very quiet sounds. Lasts until fatigued.",
 		"level": ["WI1"]},
-	
+
 	{"name":"Bait Flower",
 		"desc":"A flower appears which smells like fresh meat. Decays rapidly after a shift.",
 		"level": ["DR1"]},
@@ -869,7 +881,9 @@ let spells = [
 		"desc":"Before casting the spell, use wax to draw matching symbols on two mirrors of similar size. You must use the spell within one day per caster level of drawing the symbols. The two mirrors become linked portals to eachother. Lasts for one turn per caster level.",
 		"level": ["WI3", "WA2"]},
 
-
+	{"name":"Zone of Truth",
+		"desc":"When casting this spell choise a point. Creatures within 15 feet of the point must make a magic saving throw. On a failure, they are unable to speak a deliberate lie until the spell ends, but become aware of the nature of the spell. Lasts one turn.",
+		"level": ["CL3"]},
 
 	{"name":"Alter Self",
 		"desc":'Modify one aspect of your anatomy, such as gaining fangs, gills, or fur. Lasts until fatigued. ',
