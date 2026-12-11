@@ -9,6 +9,7 @@
 	<body>
 		<div id="topnav"></div>
 		<script src="../../nav.js"></script>
+		<script src="../../magic/spells.js"></script>
 		<h1>Knight</h1>
 		<div class="container">
 			<div>
@@ -175,66 +176,104 @@
 				<th>Deed</th>
 			</tr>
 			<tr>
-				<td>Worthy of my Blade</td>
-				<td>While in single combat, spend X honor to increase a magical enhancement on a weapon by +X, to a maximum of +4, until the end of the turn.</td> 
-				<td>Defeat a worthy opponet, with more HD than you, in single combat, with a magic weapon.</td>
+				<td>Damsel in Distress</td>
+				<!--difficulty 1-->
+				<td>When carrying one a person / body, you can spend one honor. If you do, they and their possessions don't count towards your encumberance for that turn.</td>
+				<td>Rescue someone from a firebreathing monster</td>
+			</tr>
+			<tr>
+				<td>Serve as my Champion</td>
+				<!--difficulty 2-->
+				<td>When a creature refuses single combat with you, and refuses to appoint a champion in their place, you may spend two honor point. If you do, you can cast zone of truth or cause fear. </td>
+				<td>Win single combat while serving as champion for an NPC.</td>
 			</tr>
 			<tr>
 				<td>Respect for the Dead</td>
+				<!--difficulty 2-->
 				<td>Once per day, you can spend an honor to cast speak with dead.</td>
 				<td>Contribute at least 5000 cp to a funeral</td>
 			</tr>
+
+			<tr>
+				<td>that's a Xuan Piu move</td>
+				<!--difficulty 2-->
+				<td>Spend 5 honor to cast dispel magic.</td>
+				<td>Correctly calculate the chance for an opponet to hit you.</td>
+			</tr>
+			<tr>
+				<td>By the Power of...</td>
+				<!--difficulty 2-->
+				<td>While holding a magic weapon, speak its name and spend one honor to cause it to emit bright flash of light. This light is sunlight, turns undead as though a 3rd level cleric, and grants +2 on reaction rolls with creatures with the same alighnment as the weapon.</td>
+				<td>Break an opponet's moral during a surprise round.</td>
+			</tr>
+			<tr>
+				<td>Pure of Heart</td>
+				<!--difficulty 3-->
+				<td>When you succeed a saving throw to resist a charm, spend two honor to reverse the effects onto the caster.</td>
+				<td>Resist ten charms cast by foes</td>
+			</tr>
 			<tr>
 				<td>Even in Death</td>
+				<!--difficulty 3-->
 				<td>Once per month, when you would become near death, you can spend four honor to prevent it.</td>
 				<td>Be brought back from the dead</td>
 			</tr>
 			<tr>
-				<td>Damsel in Distress</td>
-				<td>When carrying one a person / body, you can spend an honor. If you do, they and their possessions don't count towards your encumberance for that turn.</td>
-				<td>Rescue someone from a firebreathing monster</td>
-			</tr>
-			<tr>
-				<td>Fang of the Dragon</td>
-				<td>While holding a magic weapon, speak its name and spend one honor to cause it to emit bright flash of light. This light is sunlight, turns undead as though a 3rd level cleric, and grants +2 on reaction rolls with creatures with the same alighnment as the weapon.</td>
-				<td>Remove a magic weapon from stone</td>
-			</tr>
-			<tr>
 				<td>Yes, my Lord!</td>
-				<td>When you fail a saving throw, attack roll, or skill check, without disadvantage, and in service of a charge spell, spend one honor to reattempt.</td>
+				<!--difficulty 3-->
+				<td>When you fail a saving throw, attack roll, or skill check, without disadvantage, and in service of a charge spell, spend two honor to reattempt.</td>
 				<td>Have a charge spell cast on you</td>
 			</tr>
 			<tr>
-				<td>Never abandon the Quest</td>
-				<td>Consult with the dungeon master for a custom power.</td>
-				<td>Rescue a holy relic</td>
+				<td>In Desperate Times</td>
+				<!--difficulty 3-->
+				<td>Double your maximum honor for one day. For the next week, you can only regain one honor per day.</td>
+				<td>Attain 7th level.</td>
 			</tr>
 			<tr>
-				<td>Mastery</td>
-				<td>When a non-magical ranged attack is made against you, spend one honor to automatically dodge it. You have advantage on attacks against the attacker for one turn.</td>
-				<td>Succeed six consecutive dodges in one turn</td>
-			</tr>
-			<tr>
-				<td>Treachery</td>
+				<td>The Bastard Son</td>
+				<!--difficulty 3-->
 				<td>When you make an attack against a surprised target, spend one honor to deal double damage.</td>
-				<td>When allies are in mortal danger, make a lethal attack against the foe while they are prone.</td>
+				<td>When allies are in mortal danger, make an attack against the foe while they are prone.</td>
 			</tr>
 			<tr>
-				<td>Pure of Heart</td>
-				<td>When you succeed a saving throw to resist a charm, spend one honor to reverse the effects onto the caster.</td>
-				<td>Resist ten charms cast by foes</td>
+				<td>Worthy of my Blade</td>
+				<!--difficulty 4-->
+				<td>While in single combat, spend X honor to increase a magical enhancement on a weapon by +X, to a maximum of +4, until the end of the turn.</td> 
+				<td>Defeat a worthy opponet, with more HD than you, in single combat, with a magic weapon.</td>
 			</tr>
 			<tr>
-				<td>Serve as my Champion</td>
-				<td>When a creature refuses single combat with you, and refuses to appoint a champion in their place, you may spend two honor point. If you do, they must succeed a magic saving throw or become magically frightened, having disadvantage on all attacks and saves until fatigued.</td>
-				<td>Win single combat while serving as champion for an NPC.</td>
+				<td>You move like they do</td>
+				<!--difficulty 4-->
+				<td>When a non-magical ranged attack is made against you, spend two honor to automatically dodge it. You have advantage on attacks against the attacker for one turn.</td>
+				<td>Succeed six consecutive dodges in one turn.</td>
 			</tr>
 			<tr>
-				<td>You've Studied Wudan</td>
-				<td>Spend 4 honor to cast dispel magic.</td>
-				<td>While in single combat with a worthy opponet, correctly calculate you chance to hit.</td>
+				<td>Never abandon the Quest</td>
+				<!--difficulty 5-->
+				<td>Consult with the dungeon master for a custom power.</td>
+				<td>Rescue a holy relic, and return it to it's rightful place.</td>
 			</tr>
 		</table>
+
+			<div id="Speak with Dead"></div>
+			<script>
+				singleSpell("Speak with Dead");
+			</script>
+			<div id="Dispel Magic"></div>
+			<script>
+				singleSpell("Dispel Magic");
+			</script>
+			<div id="Zone of Truth"></div>
+			<script>
+				singleSpell("Zone of Truth");
+			</script>
+			<div id="Cause Fear"></div>
+			<script>
+				singleSpell("Cause Fear");
+			</script>
+
+
 
 		<h2>Taming</h2>
 		<p>A knight of 5th level or higher can train magical animals using downtime.</p>
