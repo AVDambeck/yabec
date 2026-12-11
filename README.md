@@ -14,4 +14,5 @@ What kind of system is yabec? what can you expect?
 - b/x math, using descending armor class, and dodge rolls
 - low fantasy setting and a copper piece standard
 - hazard die
+- Medium weight rules 
 
