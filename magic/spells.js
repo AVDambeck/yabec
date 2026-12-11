@@ -167,7 +167,7 @@ let spells = [
 		"level": ["CL1", "DR2"]},
 
 	{"name":"Detect Magic",
-		"desc":"Enchanted objects, areas, and creatures glow while in the same zone as the caster. If they spend one turn studying a magic object, they learn general details about one of it's affects.</p><p> Lasts until fatigued.",
+		"desc":"Enchanted objects, areas, and creatures glow while in the same zone as the caster. For each one turn spent studying a magic object, the caster first learns general details, then hints about each of it's affects.</p><p> Lasts until fatigued.",
 		"level": ["WI1", "WA1"]},
 
 	{"name":"Light",
@@ -239,8 +239,8 @@ let spells = [
 		"level": ["CL2", "WA2"]},
 
 	{"name":"Augury",
-		"desc":"The cast divines a small amount of knowlage. The caster names or describe a person, place, or object. Three statments come to their mind, 1-2 of which are true.</p><p>If cast on a magic item with a command word, and the caster fails to speak the command word, augury instead reveals a number of random letters from the command word equal to the caster's level.",
-		"level": ["CL2"]},
+		"desc":"The cast divines a small amount of knowlage. The caster names or describe a person, place, or object. Three statments come to their mind, 1-2 of which are true.</p><p>If cast on a magic item with a name or a command word, and the caster fails to speak the command word, augury instead reveals a number of random letters from the command word equal to the caster's level.",
+		"level": ["CL2", "WI4"]},
 
 	{"name":"Speak with Animals",
 		"desc":"The caster gains the ability to speak with animals. This doesn't make the animals any more friendly or cooperative than normal.</p>\
@@ -858,7 +858,7 @@ let spells = [
 
 
 	{"name":"Portant",
-		"desc":'Ask the dungeon master about a specific course of action. The dungeon master describes the likely results of the action as either "wheel" or "woe".',
+		"desc":'Ask the dungeon master about a specific course of action. The dungeon master describes the likely results of the action as either "wheel" meaning generally favorable or "woe" generally disfavorable. There is a 1-in-6 chance of getting a false result.',
 		"level": ["CL1", "DR1", "WA1"]},
 
 	{"name":"Hear Whisper",
@@ -875,6 +875,8 @@ let spells = [
 
 	{"name":"Identify Owner",
 		"desc":"Magical letters appear on an object, revealing it's owner. Lasts for one turn.",
+		"revName":"Lead-line",
+		"revDesc":"An object is warded from divination, and magical investigation, such as from detect magic, augary, and locate object. Lasts until dispelled.",
 		"level": ["CL3"]},
 
 	{"name":"Mirrorwalk",
