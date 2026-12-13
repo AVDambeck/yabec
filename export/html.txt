@@ -39,7 +39,6 @@
 ./character/hirelings.html
 ./character/basic-downtime.html
 ./character/advanced-downtime.html
-./character/npc.html
 ./magic/spells.html
 ./resources/principia/index.html
 ./resources/history.html
