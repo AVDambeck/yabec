@@ -69,8 +69,8 @@ function spellListAll() {
 	document.getElementById("spellListAll").innerHTML = text;
 }
 
-function classSpellList(codeBit) {
-	elementList = document.getElementById("classSpellList")
+function classSpellList(codeBit, element="classSpellList") {
+	elementList = document.getElementById(element)
 
 	for (let level = 1; level < 7; level++) {
 		let code = codeBit + level
@@ -90,8 +90,9 @@ function classSpellList(codeBit) {
 	}
 }
 
-function classSpellListShort(codeBit) {
-	elementList = document.getElementById("classSpellList")
+
+function classSpellListShort(codeBit, element="classSpellList") {
+	elementList = document.getElementById(element)
 
 	for (let level = 1; level < 7; level++) {
 		let code = codeBit + level
@@ -115,10 +116,29 @@ function classSpellListShort(codeBit) {
 					subtext += htmlTag("li", spell.name + " / " + spell.revName) 
 				}
 			}
-			myDiv.innerHTML = text + htmlTag("ol", subtext, "class=columns");
+			myDiv.innerHTML = text + htmlTag("ol", subtext);
 		}
 	}
 }
+
+
+function classSpellListCombo(codeBit, element="classSpellList") {
+	elementContainer = document.getElementById(element);
+
+	const shortDiv = document.createElement('div');
+	shortDiv.id = "comboListShort";
+	shortDiv.className = "print";
+	elementContainer.appendChild(shortDiv);
+
+	const longDiv = document.createElement('div');
+	longDiv.id = "comboListLong";
+	longDiv.className = "web";
+	elementContainer.appendChild(longDiv);
+
+	classSpellListShort(codeBit, "comboListShort");
+	classSpellList(codeBit, "comboListLong");
+}
+
 
 
 function singleSpell(spellName) {

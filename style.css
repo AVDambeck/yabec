@@ -273,6 +273,8 @@ blockquote {
 
 .show {display: block;}
 
+.print {display: none;}
+
 /*Navigation*/
 #topnav {
 	position: sticky;
@@ -363,6 +365,10 @@ blockquote {
 	.web, .topNavContainer, #bottomNav {
 		display: none;
 	}
+	.print {
+		display: block;
+	}
+	.container {
 	.container {
 		flex-direction: column;
 	}
@@ -371,7 +377,7 @@ blockquote {
 		order: 1;
 	}
 	.columns {
-		column-count: 1;
+		column-count: 2;
 	}
 
 }
