@@ -30,9 +30,7 @@
 ./character/title.html
 ./character/class/acrobat.html
 ./character/class/animalkin.html
-./character/class/bard.html
 ./character/class/cleric.html
-./character/class/druid.html
 ./character/class/dwarf.html
 ./character/class/elf.html
 ./character/class/fighter.html
