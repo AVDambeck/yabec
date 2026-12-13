@@ -174,10 +174,10 @@ let spells = [
 		"revDesc":"Fills one zone with magical darkness, preventing both normal sight and infravision. Like light, it can alternitively be used to blind a creature or dispell a light.",
 		"level": ["CL1", "WI1", "WA1"]},
 
-	{"name":"Protection from Chaos",
-		"desc":"Wards the caster or a touched creature from chaotic creatures and magic. Grants -1 to saves and dodges.",
-		"revName":"Protection from Law",
-		"revDesc":"Provides the same ward against law.",
+	{"name":"Protection from Darkness",
+		"desc":"Wards the caster or a touched creature from dark creatures and magic. Grants -1 to saves and dodges.",
+		"revName":"Protection from Light",
+		"revDesc":"Provides the same ward against Light.",
 		"level": ["CL1", "WI1", "WA3"]},
 
 
@@ -255,9 +255,9 @@ let spells = [
 
 	{"name":"Growth",
 		"desc":"The effects of this spell depend on alignment of the caster:</p><ul>\
-		<li><strong>Lawful:</strong> One non-magical animal is doulbed in strenght and size. Damage from its attackes are doubled, and it has twice as many slots. Lasts until fatigued twice.</li>\
+		<li><strong>Light:</strong> One non-magical animal is doulbed in strenght and size. Damage from its attackes are doubled, and it has twice as many slots. Lasts until fatigued twice.</li>\
 		<li><strong>Neutral:</strong> Any vegitation in one zone becomes fantastically overgrown, forming a thorny jungle. If cast outside, instead affect an area of upto 3,000 square feet chosen by the caster. Only very large creatures can force their way through. Clearing the area becomes an ordeal.</li>\
-		<li><strong>Chaotic:</strong> The caster doubles in size and strength, as above. Last until fatigued twice.</ul>",
+		<li><strong>Dark:</strong> The caster doubles in size and strength, as above. Last until fatigued twice.</ul>",
 		"level": ["CL3", "WI4", "DR3"]},
 
 	{"name":"Locate Object",
@@ -306,10 +306,10 @@ let spells = [
 		"level": ["CL4", "WI5", "DR4"]},
 
 
-	{"name":"Protection from Chaos 10' radius",
-		"desc":"Wards the caster and all creatures with in a 10' radius from chaotic creatures and magic. Grants -1 to saves and dodges.",
-		"revName":"Protection from Law 10' radius",
-		"revDesc":"Provides the same ward against law.",
+	{"name":"Protection from Darkness 10' radius",
+		"desc":"Wards the caster and all creatures with in a 10' radius from dark creatures and magic. Grants -1 to saves and dodges.",
+		"revName":"Protection from Light 10' radius",
+		"revDesc":"Provides the same ward against Light.",
 		"level": ["CL4", "WI3"]},
 
 	{"name":"Sticks to Snakes",
