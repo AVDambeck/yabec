@@ -167,7 +167,7 @@ let spells = [
 		"level": ["CL1", "DR2"]},
 
 	{"name":"Detect Magic",
-		"desc":"Enchanted objects, areas, and creatures glow while in the same zone as the caster. For each one turn spent studying a magic object, the caster first learns general details, then hints about each of it's affects.</p><p> Lasts until fatigued.",
+		"desc":"Enchanted objects, areas, and creatures glow while in 40' of the caster. For each one turn spent studying a magic object, the caster first learns general details, then hints about each of it's affects.</p><p> Lasts until fatigued.",
 		"level": ["WI1", "WA1"]},
 
 	{"name":"Light",
@@ -177,7 +177,7 @@ let spells = [
 		<li><strong>Cancel Darkness:</strong> cancel a darkness spell.</li>\
 		</ol><p>Lasts until fatigued.",
 		"revName":"Darkness",
-		"revDesc":"Fills one zone with magical darkness, preventing both normal sight and infravision. Like light, it can alternitively be used to blind a creature or dispell a light.",
+		"revDesc":"Creates a cloud magical darkness 40' in diameter, preventing both normal sight and infravision. Like light, it can alternitively be used to blind a creature or dispell a light.",
 		"level": ["CL1", "WI1", "WA1"]},
 
 	{"name":"Protection from Chaos",
@@ -205,7 +205,7 @@ let spells = [
 		"level": ["CL2"]},
 
 	{"name":"Find Traps",
-		"desc":"Magical and mundane objects or areas that pose a danger to wellbeing glow while in the same zone as the caster. No knowlage about the nature or method of the trap is gained.</p><p>Lasts until fatigued.",
+		"desc":"Magical and mundane objects or areas that pose a danger to wellbeing glow while within 40' of the caster. No knowlage about the nature or method of the trap is gained.</p><p>Lasts until fatigued.",
 		"revName":"Create Trap",
 		"revDesc":"Using chalk, outline an area up to 10' in any direction. When a creature comes within 1' of touching the area, the whole area erupts in flames, dealing 1d8 damage. A physical save can be made for half damage. Then the trap is dispelled.</p>\
 		<p>A password may be spoken while the spell is cast. Speaking the password will allow the speaker to pass without activating the trap for 1 round.</p>\
@@ -224,7 +224,7 @@ let spells = [
 		"level": ["CL2"]},
 
 	{"name":"Protection from Fire",
-		"desc":"All creatures in the same zone as the caster are warded against fire:</p><ul>\
+		"desc":"All creatures within 40' of the caster are warded against fire:</p><ul>\
 		<li><strong>Normal Heat:</strong> unharmed by mundane heat or fire.</li>\
 		<li><strong>Save bonus:</strong> -2 bonus to saves versus fire based magic and breath attacks.</li>\
 		<li><strong>Fire-based damage:</strong> is reduced by 1 per die rolled.</li></ul>\
@@ -234,7 +234,7 @@ let spells = [
 		"level": ["CL2", "DR3"]},
 
 	{"name":"silence",
-		"desc":"A zone is magicall silenced. Converation and spell casting are impossible. Noise from outside the area can be heard by those within it.</p>\
+		"desc":"A 40' radius is magicall silenced. Converation and spell casting are impossible. Noise from outside the area can be heard by those within it.</p>\
 		<p>Lasts until fatigued twice.",
 		"level": ["CL2", "WA2"]},
 
@@ -262,7 +262,7 @@ let spells = [
 	{"name":"Growth",
 		"desc":"The effects of this spell depend on alignment of the caster:</p><ul>\
 		<li><strong>Lawful:</strong> One non-magical animal is doulbed in strenght and size. Damage from its attackes are doubled, and it has twice as many slots. Lasts until fatigued twice.</li>\
-		<li><strong>Neutral:</strong> Any vegitation in one zone becomes fantastically overgrown, forming a thorny jungle. If cast outside, instead affect an area of upto 3,000 square feet chosen by the caster. Only very large creatures can force their way through. Clearing the area becomes an ordeal.</li>\
+		<li><strong>Neutral:</strong> Any vegitation within 40' becomes fantastically overgrown, forming a thorny jungle. If cast outside, instead affect an area of upto 3,000 square feet chosen by the caster. Only very large creatures can force their way through. Clearing the area becomes an ordeal.</li>\
 		<li><strong>Chaotic:</strong> The caster doubles in size and strength, as above. Last until fatigued twice.</ul>",
 		"level": ["CL3", "WI4", "DR3"]},
 
@@ -423,7 +423,7 @@ let spells = [
 		"level": ["WI1"]},
 
 	{"name":"See Invisible",
-		"desc":"The caster can see invisible creatures and items in the same zone.</p><p>Lasts until fatigued.",
+		"desc":"The caster can see invisible creatures and items within 40'.</p><p>Lasts until fatigued.",
 		"level": ["WI2", "DR1"]},
 
 	{"name":"Telepathy",
@@ -478,7 +478,7 @@ let spells = [
 		"level": ["WI2"]},
 
 	{"name":"Marionette",
-		"desc":"A small wooden doll springs to life while the caster concentrates. The doll is an automoton, which the caster telepathically directs. The doll has 1 HP, an AC of 9, and can't attack. However, it has 1 slot, 3 strength, 3 dexterity, and can move freely within two zones of the caster, even out of sight (the caster must visualize the unseen area, as no new senses are granted).",
+		"desc":"A small wooden doll springs to life while the caster concentrates. The doll is an automoton, which the caster telepathically directs. The doll has 1 HP, an AC of 9, and can't attack. However, it has 1 slot, 3 strength, 3 dexterity, and can move freely within 80' of the caster, even out of sight (the caster must visualize the unseen area, as no new senses are granted).",
 		"level": ["WI2"]},
 
 	{"name":"Clairvoyance",
@@ -491,7 +491,7 @@ let spells = [
 		"level": ["WI3", "DR4"]},
 
 	{"name":"Fireball",
-		"desc":"Flame streaks towards a point within sight, and detonates an entire zone (or a 40' diameter sphere). Creatures caught in the fireball suffer 1d6 damage per level of the caster, with a successful physical save preventing half of the damage.",
+		"desc":"Flame streaks towards a point within sight, and detonates an entire a 40' diameter sphere. Creatures caught in the fireball suffer 1d6 damage per level of the caster, with a successful physical save preventing half of the damage.",
 		"level": ["WI3"]},
 
 	{"name":"Fly",
@@ -545,7 +545,7 @@ let spells = [
 		"level": ["WI3", "WA4", "DR3"]},
 
 	{"name":"Confusion",
-		"desc":"This spell causes creatures become charmed for 1 turn. Choose a distant zone. 3d6 subjects become charmed. Subjects are selected weakest first, and then randomly.</p><ul>\
+		"desc":"This spell causes creatures become charmed for 1 turn. Choose a distant 40' diameter circle. 3d6 subjects become charmed. Subjects are selected weakest first, and then randomly.</p><ul>\
 		<li><strong>Subjects of 2 HD or greater:</strong> May make a magic save each round to resist the spell’s effect, acting normally each round they succeed.</li>\
 		<li><strong>Subjects of 2 HD or lower:</strong> May not make a save.</li></ul>\
 		<p><strong>Behavior:</strong> Roll on the table separately for each affected subject each round to determine how that subject acts:</p>\
@@ -628,8 +628,8 @@ let spells = [
 
 
 	{"name":"Cloudkill",
-		"desc":"A poisonous fog streams from the caster’s fingertips, filling a <em>zone</em> within <em>sight</em>. </p><ul>\
-		<li><strong>Movement:</strong> Each <em>turn</em>, the fog moves to an adjacent <em>zone</em>, driven by the wind.</li>\
+		"desc":"A poisonous fog streams from the caster’s fingertips, filling a 30' diameter area within <em>sight</em>. </p><ul>\
+		<li><strong>Movement:</strong> Each <em>turn</em>, the fog moves 60', driven by the wind.</li>\
 		<li><strong>Sinking:</strong> Because the fog is heavier than air, it sinks to the lowest level of the land, even pouring down den or sink hole openings.</li>\
 		<li><strong>Damage:</strong> All creatures in contact with the vapors take 1 damage per <em>round</em>.</li>\
 		<li><strong>Creatures with <5 HD:</strong> Must also make a <em>physical save</em> (once per round) or die.</li></ul>",
@@ -755,7 +755,7 @@ let spells = [
 		"desc":"A dead character is returned to life in a new physical form that manifests in the presence of the caster. The character’s new body is not necessarily the same as the original; it is determined by rolling on the Reincarnated Class table. The roll indicates either a character class or a monster:</p>\
 		<p>The character is of experience level 1d6 lower than they were in life. There is a 2-in-6 chance they are the same class, a 1-in-6 chance they are a different human class, 2-in-6 they are a different demihuman class, and a 1-in-6 chance they are instead a monster of the same alighnment and number if hit dice.</p>",
 		"revName":"Death Spell",
-		"revDesc":"Choose a zone within 240’. Up to 4d8 Hit Dice of creatures make a physical save or die, instantly. Undead and creatures with >7 HD are unaffected.",
+		"revDesc":"Choose a 40' diamter circle within 240’. Up to 4d8 Hit Dice of creatures make a physical save or die, instantly. Undead and creatures with >7 HD are unaffected.",
 		"level": ["WI6"]},
 
 	{"name":"Stone to Flesh ",
