@@ -55,7 +55,11 @@
 ./covers/blankpage.pdf
 ./covers/leaf.pdf
 ./covers/leaf.pdf
-./resources/5e.html
+./resources/character-sheet-3.pdf
+./resources/damage-ledger.pdf
+./resources/spell-book.pdf
+./resources/spell-known.pdf
+././resources/5e.html
 ./resources/history.html
 ./appendixa.html
 ./resources/updates.html
