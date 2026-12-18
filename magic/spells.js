@@ -29,8 +29,13 @@ function spellDesc(spell, flags = []) {
 			delete spell.revName 
 			delete spell.revDesc 
 		}
-	}
 
+// 		this flag was used in a previous branch. It should no longer be needed
+//		if (flags.includes("hideRev")) {
+//			delete spell.revName; 
+//	     	}
+ 
+	}
 
 	if (spell.level !== "Test") {
 		let text = htmlTag("h3", spell.name, attribute) + htmlTag("p", spell.desc)
@@ -141,11 +146,20 @@ function classSpellListCombo(codeBit, element="classSpellList") {
 
 
 
-function singleSpell(spellName) {
-	spell = spells.find(obj => obj.name === spellName);
+function singleSpell(spellName, hideRev="true") {
 	element = document.getElementById(spellName);
+
+	// query spells by name
+	spell = spells.find(obj => obj.name === spellName);
+	// if the spell wasnt found, it causes an exception; ni la, query by reversed name
 	try {
 		text = spellDesc(spell, ["hideNum"]);
+		// show or hide reversed version depending on flag
+		if (hideRev == "true") {
+			text = spellDesc(spell, ["hideNum", "hideRev"]);
+		} else {
+			text = spellDesc(spell, ["hideNum"]);
+		}
 	} catch(err) {
 		spell = spells.find(obj => obj.revName === spellName);
 		text = spellDesc(spell, ["hideNum", "revOnly"]);
@@ -200,10 +214,10 @@ let spells = [
 		"revDesc":"Creates a cloud magical darkness 40' in diameter, preventing both normal sight and infravision. Like light, it can alternitively be used to blind a creature or dispell a light.",
 		"level": ["CL1", "WI1", "WA1"]},
 
-	{"name":"Protection from Chaos",
-		"desc":"Wards the caster or a touched creature from chaotic creatures and magic. Grants -1 to saves and dodges.",
-		"revName":"Protection from Law",
-		"revDesc":"Provides the same ward against law.",
+	{"name":"Protection from Darkness",
+		"desc":"Wards the caster or a touched creature from dark creatures and magic. Grants -1 to saves and dodges.",
+		"revName":"Protection from Light",
+		"revDesc":"Provides the same ward against Light.",
 		"level": ["CL1", "WI1", "WA3"]},
 
 
@@ -281,9 +295,9 @@ let spells = [
 
 	{"name":"Growth",
 		"desc":"The effects of this spell depend on alignment of the caster:</p><ul>\
-		<li><strong>Lawful:</strong> One animal is doulbed in strenght and size. Damage from its attackes are doubled, and it has twice as many slots. Lasts until fatigued twice.</li>\
+		<li><strong>Light:</strong> One animal is doulbed in strenght and size. Damage from its attackes are doubled, and it has twice as many slots. Lasts until fatigued twice.</li>\
 		<li><strong>Neutral:</strong> Any vegitation within 40' becomes fantastically overgrown, forming a thorny jungle. If cast outside, instead affect an area of upto 3,000 square feet chosen by the caster. Only very large creatures can force their way through. Clearing the area becomes an ordeal.</li>\
-		<li><strong>Chaotic:</strong> The caster doubles in size and strength, as above. Last until fatigued twice.</ul>",
+		<li><strong>Dark:</strong> The caster doubles in size and strength, as above. Last until fatigued twice.</ul>",
 		"level": ["CL3", "WI4", "DR3"]},
 
 	{"name":"Locate Object",
@@ -332,10 +346,10 @@ let spells = [
 		"level": ["CL4", "WI5", "DR4"]},
 
 
-	{"name":"Protection from Chaos 10' radius",
-		"desc":"Wards the caster and all creatures with in a 10' radius from chaotic creatures and magic. Grants -1 to saves and dodges.",
-		"revName":"Protection from Law 10' radius",
-		"revDesc":"Provides the same ward against law.",
+	{"name":"Protection from Darkness 10' radius",
+		"desc":"Wards the caster and all creatures with in a 10' radius from dark creatures and magic. Grants -1 to saves and dodges.",
+		"revName":"Protection from Light 10' radius",
+		"revDesc":"Provides the same ward against Light.",
 		"level": ["CL4", "WI3"]},
 
 	{"name":"Sticks to Snakes",
@@ -807,7 +821,7 @@ let spells = [
 		<li>Neutral alignment</li>\
 		<li>HD < the caster’s level</li>\
 		<li>Find the food attractive</li>\
-		</ul><p><strong>If the animal fails a <em>magic save</em>:</strong> the animal becomes instantly tamed, and bound to the caster as though by a Lesser Charm. However, the animal will make frequent moral checks.</p>\
+		</ul><p><strong>If the animal fails a <em>magic save</em>:</strong> the animal becomes instantly tamed, and bound to the caster as though by a Lesser Charm. However, the animal will make frequent morale checks.</p>\
 		<p><strong>Hireling:</strong> After one day, the caster must take the animal as a hireling, or end the spell.</p>\
 		<p><strong>Higher Levels:</strong> If the caster is of 4th level or higher, the spell can instead target all <em>close</em> animals of a species, with 1 HD or fewer.",
 		"level": ["DR1"]},
