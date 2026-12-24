@@ -38,6 +38,7 @@ dictionary["cleanup"] = "encumberance";
 dictionary["encumberance"] = "spellcasting";
 dictionary["spellcasting"] = "negotation";
 dictionary["negotation"] = "war-machine";
+dictionary["war-machine"] = "master";
 
 function findKeyByValue(dict, value) {
 	for (const key in dict) {
