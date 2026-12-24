@@ -50,7 +50,6 @@
 ./character/items/construction.html
 ./character/basic-downtime.html
 ./character/advanced-downtime.html
-./character/npc.html
 ./magic/spells.html
 ./covers/blankpage.pdf
 ./covers/leaf.pdf
